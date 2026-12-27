@@ -74,7 +74,7 @@ async def request_plan(message, state, provider, emit):
     )
     try:
         plan = await provider.plan(message, context)
-        if plan is None and provider.name == "local":
+        if plan is None and provider.name in {"local", "hybrid"}:
             return None
         usage = plan.usage
     except AgentError as exc:
@@ -250,7 +250,7 @@ async def turn(message, state: State, store, tools, provider: Provider, emit):
     if not plan:
         plan = await request_plan(message, state, provider, emit)
         if plan is None:
-            # Local discovery is read-only. Never reroute a failed remote request.
+            # Local discovery is read-only. Never replay a business operation.
             search = parse_search(message)
             if search:
                 plan = Plan(
@@ -260,7 +260,7 @@ async def turn(message, state: State, store, tools, provider: Provider, emit):
             else:
                 state.suggestions = []
                 plan = Plan(name="clarify")
-        elif provider.name == "self_hosted" and plan.name in {
+        elif provider.name in {"self_hosted", "hybrid"} and plan.name in {
             "recommend_dishes",
             "search_restaurants",
         }:

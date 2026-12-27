@@ -21,7 +21,7 @@ router = APIRouter()
 
 
 class ProviderInfo(BaseModel):
-    provider: Literal["local", "self_hosted"]
+    provider: Literal["local", "self_hosted", "hybrid"]
     model: str | None
     configured: bool
 

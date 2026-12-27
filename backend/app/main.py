@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from starlette.routing import Route
 
+from app.agent.hybrid import Hybrid
 from app.agent.provider import Local, Provider
 from app.agent.self_hosted import SelfHosted
 from app.api import accounts, chat, commerce, evaluation, groups, health, library, tracking
@@ -18,6 +19,8 @@ from app.simulator.delivery import simulate_deliveries
 
 
 def create_provider(config: Settings) -> Provider:
+    if config.selected_provider == "hybrid":
+        return Hybrid(config)
     if config.selected_provider == "self_hosted":
         return SelfHosted(LOCAL_ALIAS, config.planner_base_url)
     return Local()

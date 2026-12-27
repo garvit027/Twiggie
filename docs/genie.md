@@ -8,11 +8,29 @@ The default `AI_PROVIDER=local` runs a bounded parser with no inference service.
 
 For optional structured planning, configure a private, local-only service supporting `POST /api/chat` with message roles, JSON schema output and non-streamed responses. Map an installed on-device model to the exact alias `meal-planner:local`. Disable cloud routing. Set `AI_PROVIDER=self_hosted` and `PLANNER_BASE_URL=http://127.0.0.1:11434`. The [adapter](../backend/app/agent/self_hosted.py) restricts the endpoint to loopback, rejects redirects and validates proposed operations. The backend independently enforces the original message and saved constraints.
 
+For hosted planning, set `AI_PROVIDER=hybrid` on the backend. Configure `PRIMARY_URL`,
+`PRIMARY_MODEL` and `PRIMARY_KEY`. Optionally set `FALLBACK_URL`, `FALLBACK_MODEL` and
+`FALLBACK_KEY`. Use trusted HTTPS URLs ending in `/chat/completions` with bearer
+authentication and native function calling. Keep credentials in deployment secrets.
+An incomplete endpoint is skipped. Never take routing settings from a browser request.
+
+Each endpoint receives the current message and limited context (intent, stage, focus
+and suggested IDs). Use fictional demo requests only, keep personal information out
+of chat and review both services' data terms before enabling. Neither endpoint gets
+the session token, saved profile, order history or checkout capability.
+Each attempt has a nine-second deadline. HTTP 401, 403 and 429 pause that endpoint
+for one minute per process. Transport errors and malformed responses can fall back
+to the other endpoint and finally read-only local discovery. Forbidden operations
+are rejected. The controller never retries MCP actions through another planner.
+Server logs show the slot and result without raw responses. In hybrid mode
+`configured` indicates complete primary settings. Test with a conversational search,
+since exact commands such as “view cart” skip remote planning.
+
 Set `GENIE_MCP_URL` to the trusted server endpoint that accepts the caller’s bearer token. The default is `http://127.0.0.1:8000/mcp`. Use HTTPS outside loopback. Configure one private high-entropy `JWT_SECRET` of at least 32 characters across workers to preserve sessions across restarts.
 
 Authenticated `GET /api/chat/provider` returns the mode, a null model field and configuration status. The status does not check service reachability. During chat, the browser shows elapsed time through the terminal event.
 
-In local mode, Genie can extract common search terms, portions, meal hints, named restaurants and restrictions. It runs the existing constraint checks and queries the same authenticated MCP service. Discovery is read-only. The optional `requested_quantity` on a recommendation describes the requested portions, with prices shown per portion. Light and dessert hints rely on dish names because the source lacks nutrition and course labels. Safety checks always use structured attributes. Ambiguous requests can require clarification. A configured provider outage still returns an error.
+In local mode, Genie can extract common search terms, portions, meal hints, named restaurants and restrictions. It runs the existing constraint checks and queries the same authenticated MCP service. Discovery is read-only. The optional `requested_quantity` on a recommendation describes the requested portions, with prices shown per portion. Light and dessert hints rely on dish names because the source lacks nutrition and course labels. Safety checks always use structured attributes. Ambiguous requests can require clarification. A self-hosted planner outage still returns an error.
 
 ## Try a conversation
 

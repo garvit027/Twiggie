@@ -20,7 +20,13 @@ class Settings(BaseSettings):
         env_file=ROOT / ".env", env_file_encoding="utf-8", extra="ignore", hide_input_in_errors=True
     )
 
-    ai_provider: Literal["local", "self_hosted"] = "local"
+    ai_provider: Literal["local", "self_hosted", "hybrid"] = "local"
+    primary_url: str = ""
+    primary_model: str = ""
+    primary_key: SecretStr | None = None
+    fallback_url: str = ""
+    fallback_model: str = ""
+    fallback_key: SecretStr | None = None
     planner_base_url: Annotated[str, AfterValidator(validate_base_url)] = "http://127.0.0.1:11434"
     genie_mcp_url: str = "http://127.0.0.1:8000/mcp"
     mcp_origins: str = "http://localhost:6274,http://127.0.0.1:6274"

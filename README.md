@@ -48,7 +48,7 @@ npm ci
 npm run dev
 ```
 
-Open [Twiggy Genie](http://127.0.0.1:5173/) and create a test account. Chat uses the built-in language parser by default. An optional [self-hosted planner](docs/genie.md#provider-settings) supports structured proposals over loopback. The public build needs no hosted service credentials.
+Open [Twiggy Genie](http://127.0.0.1:5173/) and create a test account. Chat uses the built-in language parser by default. Optional [hybrid and self-hosted planners](docs/genie.md#provider-settings) support structured proposals. The public build needs no hosted service credentials.
 
 ## Interfaces
 
