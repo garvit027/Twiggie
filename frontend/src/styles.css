@@ -1362,8 +1362,17 @@
 .order-row strong {
   margin-left: auto;
 }
-.connect p {
-  margin-bottom: 16px;
+.ordered-dishes {
+  margin-top: 4px;
+  font-weight: 550;
+  font-size: 0.94em;
+  overflow-wrap: anywhere;
+}
+.food-image.food-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+  background: var(--peach);
 }
 .snippet {
   display: flex;
@@ -1385,10 +1394,7 @@
   overflow-wrap: anywhere;
   align-self: center;
 }
-.tools > div {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-}
+
 .notice,
 .failure {
   display: flex;

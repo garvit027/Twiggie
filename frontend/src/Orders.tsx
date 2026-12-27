@@ -178,9 +178,16 @@ export function Orders() {
                       key={o.order_id}
                       to={"/orders/" + o.order_id}
                     >
-                      <FoodImage item={o.items[0]!} />
+                      {o.items[0] && <FoodImage item={o.items[0]} />}
                       <div>
                         <b>{o.restaurant_name}</b>
+                        <div className="ordered-dishes">
+                          {o.items.map((item) => (
+                            <div key={item.dish_id}>
+                              {item.quantity} × {item.name}
+                            </div>
+                          ))}
+                        </div>
                         <p>{date(o.created_at)}</p>
                         <span className="tag">{readable(o.status)}</span>
                       </div>

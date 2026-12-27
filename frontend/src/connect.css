@@ -1,0 +1,173 @@
+.page.connect {
+  container: protocol / inline-size;
+  width: min(100%, 1080px);
+  padding-top: clamp(24px, 3vw, 44px);
+}
+.protocol-intro p {
+  max-width: 70ch;
+}
+.protocol-label,
+.protocol-meta,
+.tool-heading,
+.tools h3,
+.protocol-switch,
+.protocol-switch button,
+.approval-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.protocol-label {
+  color: var(--orange);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: 0.105em;
+}
+.protocol-endpoint {
+  background: #213e31;
+  color: #fffefa;
+  border-radius: 18px;
+  padding: 20px 24px;
+  margin-top: 22px;
+}
+.protocol-meta {
+  font-size: 13px;
+  color: #d7e6d9;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.protocol-meta strong {
+  margin-right: auto;
+  color: white;
+  font-size: 15px;
+}
+.protocol-meta span {
+  border: 1px solid #587361;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.protocol-endpoint .snippet {
+  background: #152c22;
+  margin: 12px 0;
+  padding: 9px 12px 9px 16px;
+}
+.connect .snippet code {
+  min-width: 0;
+}
+.protocol-endpoint code {
+  font-size: 15px;
+  color: #fff;
+}
+.tool-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 30px 0 16px;
+}
+.connect .tool-heading h2 {
+  margin: 0;
+}
+.tool-heading span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.tools section {
+  padding: 18px 16px 5px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.tools h3 {
+  font-size: 20px;
+  padding-bottom: 14px;
+}
+.tools h3 svg,
+.approval-note svg {
+  color: var(--orange);
+}
+.tools li {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 13px;
+}
+.tools code {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.tools small {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--sage);
+  color: var(--green);
+  font-weight: 650;
+}
+.connect .tools p {
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.approval-note {
+  background: #fcf0e5;
+  padding: 18px;
+  align-items: flex-start;
+  gap: 12px;
+  border-radius: 14px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+.approval-note p {
+  margin-top: 4px;
+}
+.protocol-switch {
+  margin-bottom: 12px;
+  gap: 3px;
+  background: #f1ece4;
+  padding: 4px;
+  border-radius: 12px;
+  width: fit-content;
+}
+.protocol-switch button {
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 9px 15px;
+}
+.protocol-switch [aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 4px #4725081a;
+  color: var(--orange);
+}
+@container protocol (max-width:790px) {
+  .tools {
+    grid-template-columns: 1fr;
+  }
+  .tools ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+}
+@container protocol (max-width:540px) {
+  .tools ul {
+    grid-template-columns: 1fr;
+  }
+  .protocol-meta strong {
+    width: 100%;
+  }
+  .protocol-endpoint {
+    padding: 14px;
+  }
+  .protocol-switch button {
+    font-size: 13px;
+    padding: 9px;
+    gap: 5px;
+  }
+}

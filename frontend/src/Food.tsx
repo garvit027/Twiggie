@@ -1,5 +1,14 @@
 import { useEffect } from "react";
-import { Check, Clock3, Leaf, Plus, Star, Drumstick, Egg } from "lucide-react";
+import {
+  Check,
+  Clock3,
+  Leaf,
+  Plus,
+  Star,
+  Drumstick,
+  Egg,
+  Utensils,
+} from "lucide-react";
 import { Link } from "react-router";
 import { motion } from "framer-motion";
 import { useIsMutating } from "@tanstack/react-query";
@@ -56,7 +65,17 @@ const photos = [
 ];
 export function FoodImage({ item }: { item: { name: string } }) {
   const index = photos.indexOf(item.name.toLowerCase().split(" (")[0]!);
-  const n = index < 0 ? 46 : index;
+  if (index < 0)
+    return (
+      <div
+        className="food-image food-placeholder"
+        role="img"
+        aria-label={"No photo for " + item.name}
+      >
+        <Utensils size={22} />
+      </div>
+    );
+  const n = index;
   return (
     <div
       role="img"

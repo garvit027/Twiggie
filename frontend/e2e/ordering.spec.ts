@@ -286,9 +286,20 @@ test("tablet navigation shows integration examples and the missing report state"
     page.getByRole("heading", { name: "Connect to Twiggy" }),
   ).toBeVisible();
   await expect(page.locator(".tools")).toContainText("place_order");
+  await expect(page.locator(".tools li")).toHaveCount(12);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const fits = () =>
+    page.locator(".connect").evaluate((el) => el.scrollWidth <= el.clientWidth);
+  expect(await fits()).toBe(true);
+  await expect(page.locator(".snippet").last()).toContainText(
+    "/api/eval/token",
+  );
+  await page.getByRole("button", { name: "Client JSON" }).click();
   await expect(page.locator(".snippet").last()).toContainText(
     "<YOUR_TEST_TOKEN>",
   );
+  expect(await fits()).toBe(true);
+  await page.setViewportSize({ width: 820, height: 920 });
   await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("link", { name: "Evaluation" }).click();
   await expect(
@@ -396,6 +407,9 @@ test("streams live order stages, survives refresh and learns only after delivery
   await live.getByRole("link").click();
   await expect(timeline.locator("li")).toHaveCount(5);
   await page.getByRole("link", { name: "All orders" }).click();
+  await expect(page.locator(".order-row .ordered-dishes")).toHaveText(
+    "1 × Rajma Rice",
+  );
   await page.getByText("From your 1 delivery").click();
   await expect(page.locator(".my-meals")).toContainText("Rajma Rice");
   await page.getByRole("button", { name: "Review my usual" }).click();
@@ -467,4 +481,44 @@ test("one-use invite survives signup and only the host can confirm a shared bask
   } finally {
     await guest.close();
   }
+});
+
+test("order card and receipt agree on the dish and quantity", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signup(page);
+  const name = "Dal Makhani (Combo)";
+  await page.route("**/api/orders", (route) =>
+    route.fulfill({
+      json: [
+        {
+          order_id: randomUUID(),
+          restaurant_name: "Test kitchen",
+          city: "Bengaluru",
+          status: "delivered",
+          created_at: new Date().toISOString(),
+          total_paise: 68600,
+          events: [],
+          items: [{ dish_id: "D0001", name, quantity: 2, price_paise: 34300 }],
+        },
+      ],
+    }),
+  );
+  await page.goto("/orders");
+  const row = page.locator(".order-row");
+  await expect(row).toContainText("2 × " + name);
+  const photo = page.getByRole("img", {
+    name: "Illustrative image for " + name,
+  });
+  await expect(row.locator(".food-image")).toBeVisible();
+  const position = await photo
+    .locator("span")
+    .evaluate((el) => el.style.backgroundPosition);
+  await row.click();
+  await expect(page.locator(".review-item")).toContainText("2 × " + name);
+  await expect(photo.locator("span")).toHaveCSS(
+    "background-position",
+    position,
+  );
 });

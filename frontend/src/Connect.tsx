@@ -1,11 +1,57 @@
-import { Copy, Globe } from "lucide-react";
+import { useState } from "react";
+import {
+  Copy,
+  Cable,
+  Compass,
+  ShoppingBag,
+  ShieldCheck,
+  KeyRound,
+  Braces,
+  Check,
+} from "lucide-react";
 import { notify } from "./api";
+import "./connect.css";
+
+const groups = [
+  {
+    title: "Discovery",
+    icon: Compass,
+    tools: [
+      ["search_restaurants", "Find open restaurants by city and cuisine."],
+      ["get_menu", "Filter a menu by diet, allergens and budget."],
+      ["recommend_dishes", "Suggest dishes by time or past orders.", true],
+      ["prepare_usual", "Build a cart from previous deliveries.", true],
+    ],
+  },
+  {
+    title: "Cart",
+    icon: ShoppingBag,
+    tools: [
+      ["add_to_cart", "Check constraints before adding a dish."],
+      ["view_cart", "Recheck availability, prices and total."],
+      ["update_cart_item", "Change portions or swap a dish.", true],
+      ["remove_cart_item", "Remove a dish and reset checkout.", true],
+    ],
+  },
+  {
+    title: "Checkout & delivery",
+    icon: ShieldCheck,
+    tools: [
+      ["preview_order", "Quote a total valid for five minutes."],
+      ["place_order", "Redeem a valid confirmation once."],
+      ["track_order", "Follow the simulated delivery."],
+      ["cancel_order", "Cancel an eligible order."],
+    ],
+  },
+] as const;
+
 function Snippet({ code, label }: { code: string; label: string }) {
   return (
     <div className="snippet">
       <code>{code}</code>
       <button
         aria-label={"Copy " + label}
+        title={"Copy " + label}
         className="icon-btn"
         onClick={async () => {
           try {
@@ -21,83 +67,118 @@ function Snippet({ code, label }: { code: string; label: string }) {
     </div>
   );
 }
+
 export function Connect() {
-  const origin = location.origin;
-  const endpoint = import.meta.env.VITE_PUBLIC_MCP_URL || origin + "/mcp";
-  const tools = [
-    "search_restaurants",
-    "get_menu",
-    "add_to_cart",
-    "view_cart",
-    "preview_order",
-    "place_order",
-    "track_order",
-    "cancel_order",
-    "recommend_dishes",
-    "prepare_usual",
-    "update_cart_item",
-    "remove_cart_item",
-  ];
+  const endpoint =
+    import.meta.env.VITE_PUBLIC_MCP_URL || location.origin + "/mcp";
+  const [client, setClient] = useState(false);
+  const profile = {
+    diet: "veg",
+    allergens: [],
+    city: "Bengaluru",
+    budget: 500,
+  };
+  const command = [
+    "curl --fail '" + location.origin + "/api/eval/token'",
+    "  -H 'Content-Type: application/json'",
+    "  -d '" + JSON.stringify(profile) + "'",
+  ].join(" \\\n");
+  const config = JSON.stringify(
+    {
+      mcpServers: {
+        twiggy: {
+          type: "http",
+          url: endpoint,
+          headers: { Authorization: "Bearer <YOUR_TEST_TOKEN>" },
+        },
+      },
+    },
+    null,
+    2,
+  );
   return (
     <section className="page connect">
-      <h1>Connect to Twiggy</h1>
-      <p>
-        Use a compatible assistant with Twiggy Genie’s Streamable HTTP server.
-        Every order is simulated.
-      </p>
-      <h2>Server endpoint</h2>
-      <Snippet label="endpoint" code={endpoint} />
-      <p className="row">
-        <Globe size={17} />
-        {import.meta.env.VITE_PUBLIC_MCP_URL
-          ? "Configured public endpoint"
-          : "Current origin · no separate deployment configured"}
-      </p>
-      <h2>1. Get a test token</h2>
-      <p>
-        Run this example in a private terminal. Each request creates a new
-        evaluation user, separate from this account. Keep the one-hour token
-        private.
-      </p>
-      <Snippet
-        label="token command"
-        code={`curl --fail '${origin}/api/eval/token' \\\n  -H 'Content-Type: application/json' \\\n  -d '{"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}'`}
-      />
-      <h2>2. Configure your client</h2>
-      <p>
-        Example JSON for clients supporting HTTP servers. Supply the token
-        through your client’s secret manager. Syntax varies by client.
-      </p>
-      <Snippet
-        label="client example"
-        code={JSON.stringify(
-          {
-            mcpServers: {
-              twiggy: {
-                type: "http",
-                url: endpoint,
-                headers: { Authorization: "Bearer <YOUR_TEST_TOKEN>" },
-              },
-            },
-          },
-          null,
-          2,
-        )}
-      />
-      <p>
-        The official Python MCP client has been tested locally. The example
-        configuration is illustrative. External clients must ask for explicit
-        approval after preview and again for orders over ₹2,000.
-      </p>
-      <h2>Available tools</h2>
+      <header className="protocol-intro">
+        <div className="protocol-label">
+          <Cable size={18} />
+          Model Context Protocol
+        </div>
+        <h1>Connect to Twiggy</h1>
+        <p>
+          Genie and external assistants share the same ordering tools. Every
+          request goes through the same checks for diet, allergens and spending
+          limits.
+        </p>
+      </header>
+      <section className="protocol-endpoint">
+        <div className="protocol-meta">
+          <strong>Server endpoint</strong>
+          <span>Streamable HTTP</span>
+          <span>Bearer token</span>
+        </div>
+        <Snippet label="endpoint" code={endpoint} />
+        <div className="protocol-meta">
+          <Check size={16} /> Simulated orders only · No payments
+        </div>
+      </section>
+      <div className="tool-heading">
+        <h2>Tool catalogue</h2>
+        <span>8 core · 4 extensions</span>
+      </div>
       <div className="tools">
-        {tools.map((t, i) => (
-          <div className="spread" key={t}>
-            <code>{t}</code>
-            <small>{i < 8 ? "Required" : "Additional"}</small>
-          </div>
+        {groups.map(({ title, icon: Icon, tools }) => (
+          <section key={title}>
+            <h3>
+              <Icon size={19} />
+              {title}
+            </h3>
+            <ul>
+              {tools.map(([name, description, extra]) => (
+                <li key={name}>
+                  <code>{name}</code>
+                  {extra && <small>Extra</small>}
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
+      <aside className="approval-note">
+        <ShieldCheck size={23} />
+        <div>
+          <b>Approval stays with the customer</b>
+          <p>
+            Clients must ask for approval after showing the preview and ask
+            again above ₹2,000. A cart edit invalidates the preview. A valid
+            confirmation ID alone cannot prove consent.
+          </p>
+        </div>
+      </aside>
+      <h2>Test connection</h2>
+      <div
+        className="protocol-switch"
+        role="group"
+        aria-label="Connection examples"
+      >
+        <button aria-pressed={!client} onClick={() => setClient(false)}>
+          <KeyRound size={16} />
+          Test token
+        </button>
+        <button aria-pressed={client} onClick={() => setClient(true)}>
+          <Braces size={16} />
+          Client JSON
+        </button>
+      </div>
+      <p>
+        {client
+          ? "Example for HTTP clients. The placeholder represents a private token supplied through the client’s secret manager."
+          : "Each request creates an isolated vegetarian profile in Bengaluru with a ₹500 budget. The response contains a private token valid for one hour."}
+      </p>
+      <Snippet
+        label={client ? "client example" : "token command"}
+        code={client ? config : command}
+      />
     </section>
   );
 }
