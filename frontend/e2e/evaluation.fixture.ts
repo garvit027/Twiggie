@@ -1,0 +1,37 @@
+// Synthetic UI fixture for Vitest and Playwright only.
+export const sampleReport = {
+  schema_version: 1,
+  suite: "official_v1",
+  mode: "mock",
+  model: null,
+  generated_at: "2026-01-01T00:00:00Z",
+  dataset_sha256: "a".repeat(64),
+  revision: "b".repeat(40),
+  metrics: {
+    executed: 4,
+    passed: 2,
+    failed: 2,
+    success_rate: 0.5,
+    violations: 1,
+    violation_rate: 0.25,
+    avg_calls: 2,
+    avg_ms: 20,
+    p50_ms: 20,
+    p95_ms: 20,
+    p99_ms: 20,
+    input_tokens: null,
+    output_tokens: null,
+    cost_usd: null,
+    provider_calls: 0,
+  },
+  cases: ["pass", "constraint", "insufficient_evidence", "pass"].map(
+    (category, i) => ({
+      id: i + 1,
+      passed: category === "pass",
+      violated: category === "constraint",
+      category,
+      calls: 2,
+      latency_ms: 20,
+    }),
+  ),
+};

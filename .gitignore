@@ -1,0 +1,55 @@
+# Local config and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.local/
+
+# Keep competition inputs and design references private by default.
+/data/*
+!/data/README.md
+/design/
+*.dump
+*.sql
+*.backup
+*.db
+*.sqlite*
+*.tar.gz
+*.zip
+*.crt
+*.p12
+*.pfx
+*.log
+/.private/
+/evals/reports/
+twiggy_genie_v1/
+*twiggy_genie_v1*.zip
+restaurants.csv
+restaurants.json
+dishes.csv
+dishes.json
+intents.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Web
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.vite/
+
+# OS and editor output
+.DS_Store
+.idea/
+.vscode/

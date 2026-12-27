@@ -1,0 +1,8 @@
+Revision 0001 creates the initial schema. It does not seed data.
+Run uv run --locked alembic upgrade head and uv run --locked alembic check
+from backend against a dedicated development database. The online environment
+reads the same POSTGRES_* settings as the API. Never downgrade a populated
+database to base unless you intend to discard every application table.
+
+Register new models in app.models for metadata discovery. Review generated
+constraints, data conversions, indexes and downgrade operations before applying.

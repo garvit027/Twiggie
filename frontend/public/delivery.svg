@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 238" fill="none">
+  <defs>
+    <g id="wheel" stroke="#252d2a" stroke-width="3">
+      <circle r="27" fill="#34413e"/>
+      <circle r="16" fill="#fffbeb"/>
+      <circle r="6" fill="#9eaeaa"/>
+    </g>
+    <path id="star" d="M0-13Q1-1 11 0 1 1 0 13-1 1-11 0-1-1 0-13Z"/>
+  </defs>
+
+  <!-- The skyline stays in the background when the status colour changes. -->
+  <circle cx="260" cy="119" r="91" fill="#fffbed" opacity=".72"/>
+  <path fill="#fff" d="M36 80q2-10 16-10 9-23 30-13 10 4 12 14 13-2 18 9Zm280-21q5-10 17-8 12-25 31-12 5 4 6 11 14-1 17 9Z"/>
+  <g fill="#459478" opacity=".16">
+    <path d="M12 200v-50h27v-24h26v20h29v-45h24v85h24v14Zm300 0v-69h20v-24h10V91h24v50h10v-26h18v-10h10v56h12V78h24v160H0q9-30 12-38Z"/>
+    <path d="M0 238q15-23 42-28-15-23 3-36t31 4q4-38 36-30t17 54l220-2q-8-28 15-28t23 17q8-27 53-38v87Z"/>
+  </g>
+  <path d="M59 189q-17-29-4-32t22 30q-4-40 12-38t-3 45Zm301 6q8-59 27-53t-14 51q18-27 30-18t-24 25Z" fill="#76b295"/>
+  <path d="M18 201h402m-307 9h233" stroke="#85988a" opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="223" cy="202" rx="147" ry="7" fill="#305640" opacity=".13"/>
+  <use href="#star" x="134" y="49" fill="#f86c28"/>
+  <use href="#star" x="350" y="118" fill="#fbaa3e"/>
+  <use href="#star" transform="translate(222 83) scale(.65)" fill="#167854"/>
+  <g stroke="#252d2a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#wheel" x="152" y="172"/>
+    <use href="#wheel" x="290" y="172"/>
+    <path d="m267 114 23 58" stroke-width="8"/>
+    <path d="M258 160q12-27 33-25t33 27q-28-12-63 2Z" fill="#ff692f"/>
+    <path d="M169 122h38l-2 33q1 7 8 7h26q14-24 16-48l-9-26 19-7 14 48q-17 12-24 41-2 7-13 7h-59Z" fill="#ff692f"/>
+    <path d="M208 171h32M258 101l6 19" stroke="#ffe7cd" stroke-width="4"/>
+    <path d="M247 80q-3-14-15-25" fill="none"/>
+    <ellipse cx="225" cy="49" rx="11" ry="8" transform="rotate(30 225 49)" fill="#f9f5dd"/>
+    <path d="M243 93q-12-16 7-22l24-2v24Z" fill="#ff692f"/>
+    <ellipse cx="274" cy="81" rx="7" ry="12" fill="#fff7be"/>
+    <path d="m253 87-23 5" stroke-width="7"/>
+    <path d="M186 111h24q9 0 9 8t-12 9h-58v-14Z" fill="#38443e"/>
+    <g transform="rotate(-5 150 100)">
+      <rect x="116" y="65" width="69" height="55" rx="8" fill="#fff0cc"/>
+      <rect x="113" y="60" width="75" height="13" rx="5" fill="#ffbf52"/>
+      <path d="M139 68v-7q0-7 6-7h11q6 0 6 7v7" fill="#ffbf52"/>
+      <path d="M135 102h31m-28-4a12.5 12.5 0 0 1 25 0Zm12-13v-3" stroke="#e45a20" stroke-width="3"/>
+    </g>
+    <path d="M110 124h72q13 0 16 14l3 22q1 8-7 8h-82q-9 0-7-10t12-21h-7q-6-5 0-13Z" fill="#ff692f"/>
+    <path d="M118 158q9-24 33-24h22q13 0 15 24Z" fill="#ff9250"/>
+    <path d="M105 137h10v11h-10q-6-6 0-11Z" fill="#d94025"/>
+    <path d="m139 145-3 6m13-6-3 6m13-6-3 6"/>
+    <path d="M66 105h26m-11 13h15m-50 0h21m20 14h8" stroke="#497a68" stroke-width="2.5"/>
+  </g>
+</svg>

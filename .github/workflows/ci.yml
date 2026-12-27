@@ -1,0 +1,52 @@
+name: Project checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.12.7"
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Start a private development database
+        run: |
+          python3 scripts/init_env.py
+          docker compose config --quiet
+          docker compose up -d --wait --wait-timeout 90
+      - name: Verify backend and migrations
+        working-directory: backend
+        run: |
+          uv sync --locked
+          uv run --locked ruff check . ../scripts ../evals
+          uv run --locked ruff format --check . ../scripts ../evals
+          uv run --locked pytest
+          uv run --locked alembic upgrade head
+          uv run --locked alembic check
+          uv run --locked pytest -m integration
+      - name: Verify frontend and run Chromium against the stack
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run format:check
+          npm run lint
+          npm test
+          npx playwright install --with-deps chromium --only-shell
+          npm run test:e2e
+      - name: Stop the disposable database
+        if: always()
+        run: docker compose down --volumes

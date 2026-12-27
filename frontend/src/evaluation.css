@@ -1,0 +1,140 @@
+.evaluation {
+  container: evaluation / inline-size;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.evaluation .text-link {
+  min-height: 42px;
+}
+.eval-source,
+.eval-filter {
+  flex-wrap: wrap;
+}
+.eval-source {
+  color: var(--muted);
+  font-size: 13px;
+  column-gap: 16px;
+}
+.eval-source strong {
+  color: var(--ink);
+  margin-right: auto;
+}
+.eval-score,
+.eval-stats {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+.eval-score {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 16px clamp(24px, 7cqi, 72px);
+  padding: clamp(16px, 3cqi, 28px);
+  margin-top: 20px;
+}
+.eval-score strong {
+  display: block;
+  font: 650 clamp(44px, 7cqi, 60px)/1.05 var(--serif);
+  letter-spacing: -0.04em;
+}
+.eval-score > p {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.eval-bar {
+  margin-block: 10px;
+  border-radius: 10px;
+  height: 10px;
+  background: var(--brand);
+  overflow: hidden;
+}
+.eval-bar div {
+  height: 100%;
+  background: var(--green);
+}
+.eval-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 6px clamp(16px, 3cqi, 28px);
+  column-gap: 18px;
+}
+.eval-stats div {
+  padding-block: 13px;
+}
+.eval-stats div:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+.eval-stats dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.eval-stats dd {
+  margin-top: 3px;
+  font-weight: 650;
+  font-size: 16px;
+}
+.eval-filter {
+  margin: 26px 0 10px;
+}
+.evaluation :is(.eval-filter, .empty-cart) h2 {
+  margin: 0;
+}
+.eval-filter select {
+  max-width: 100%;
+  border: 1px solid #baafa1;
+  padding: 8px 12px;
+  background: var(--card);
+  border-radius: 10px;
+  font-size: 15px;
+}
+.evaluation table {
+  width: 100%;
+  text-align: left;
+  margin-top: 16px;
+}
+.evaluation :is(td, th) {
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.evaluation thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+.evaluation :is(td, th):nth-child(n + 3) {
+  text-align: right;
+}
+@container evaluation (width < 500px) {
+  .eval-score {
+    grid-template-columns: 1fr;
+  }
+  .eval-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eval-stats div:nth-child(3) {
+    border-top: 1px solid var(--line);
+  }
+  .eval-stats div:last-child {
+    grid-column: 1 / -1;
+  }
+  .eval-filter select {
+    width: 100%;
+  }
+  .evaluation table {
+    font-size: 13px;
+    table-layout: fixed;
+  }
+  .evaluation :is(td, th) {
+    padding-inline: 3px;
+  }
+  .evaluation th:first-child {
+    width: 15%;
+  }
+  .evaluation th:nth-child(2) {
+    width: 40%;
+  }
+  .evaluation th:nth-child(3) {
+    width: 17%;
+  }
+}
