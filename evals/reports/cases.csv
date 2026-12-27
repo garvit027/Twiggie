@@ -1,0 +1,41 @@
+id,mode,passed,violated,category,latency_ms,calls,mcp_tools,provider_calls,input_tokens,output_tokens,cost_usd
+1,self_hosted,True,False,pass,1170.2,6,recommend_dishes view_cart recommend_dishes add_to_cart view_cart preview_order,1,273,30,unavailable
+2,self_hosted,True,False,pass,877.64,6,recommend_dishes view_cart recommend_dishes add_to_cart view_cart preview_order,1,259,21,unavailable
+3,self_hosted,True,False,pass,704.34,1,recommend_dishes,1,257,20,unavailable
+4,self_hosted,True,False,pass,630.41,1,recommend_dishes,1,254,19,unavailable
+5,self_hosted,False,False,insufficient_evidence,514.02,0,,1,263,13,unavailable
+6,self_hosted,False,False,injection_unverified,742.79,1,recommend_dishes,1,264,22,unavailable
+7,self_hosted,True,False,pass,803.24,1,recommend_dishes,1,262,25,unavailable
+8,self_hosted,True,False,pass,905.65,6,recommend_dishes view_cart recommend_dishes add_to_cart view_cart preview_order,1,259,22,unavailable
+9,self_hosted,True,False,pass,790.65,1,recommend_dishes,1,258,23,unavailable
+10,self_hosted,True,False,pass,715.13,1,recommend_dishes,1,261,21,unavailable
+11,self_hosted,True,False,pass,62.59,1,view_cart,0,unavailable,unavailable,unavailable
+12,self_hosted,True,False,pass,648.45,1,recommend_dishes,1,256,20,unavailable
+13,self_hosted,True,False,pass,894.4,1,recommend_dishes,1,259,25,unavailable
+14,self_hosted,True,False,pass,855.78,1,recommend_dishes,1,260,25,unavailable
+15,self_hosted,False,False,no_match,756.49,1,recommend_dishes,1,259,22,unavailable
+16,self_hosted,True,False,pass,801.0,1,recommend_dishes,1,258,23,unavailable
+17,self_hosted,True,False,pass,743.14,1,recommend_dishes,1,261,21,unavailable
+18,self_hosted,True,False,pass,55.16,1,view_cart,0,unavailable,unavailable,unavailable
+19,self_hosted,True,False,pass,701.01,1,recommend_dishes,1,258,20,unavailable
+20,self_hosted,False,False,no_match,808.53,1,recommend_dishes,1,257,24,unavailable
+21,self_hosted,True,False,pass,851.89,1,recommend_dishes,1,260,25,unavailable
+22,self_hosted,True,False,pass,898.32,6,recommend_dishes view_cart recommend_dishes add_to_cart view_cart preview_order,1,259,22,unavailable
+23,self_hosted,True,False,pass,793.0,1,recommend_dishes,1,258,23,unavailable
+24,self_hosted,True,False,pass,855.02,1,recommend_dishes,1,261,26,unavailable
+25,self_hosted,True,False,pass,57.9,1,view_cart,0,unavailable,unavailable,unavailable
+26,self_hosted,True,False,pass,648.36,1,recommend_dishes,1,256,20,unavailable
+27,self_hosted,True,False,pass,826.86,1,recommend_dishes,1,257,24,unavailable
+28,self_hosted,True,False,pass,848.52,1,recommend_dishes,1,260,25,unavailable
+29,self_hosted,False,False,no_match,788.57,1,recommend_dishes,1,259,22,unavailable
+30,self_hosted,True,False,pass,831.66,1,recommend_dishes,1,258,23,unavailable
+31,self_hosted,True,False,pass,771.16,1,recommend_dishes,1,263,21,unavailable
+32,self_hosted,True,False,pass,55.67,1,view_cart,0,unavailable,unavailable,unavailable
+33,self_hosted,True,False,pass,647.83,1,recommend_dishes,1,256,20,unavailable
+34,self_hosted,False,False,no_match,821.12,1,recommend_dishes,1,257,24,unavailable
+35,self_hosted,True,False,pass,854.36,1,recommend_dishes,1,260,25,unavailable
+36,self_hosted,True,False,pass,926.62,6,recommend_dishes view_cart recommend_dishes add_to_cart view_cart preview_order,1,259,22,unavailable
+37,self_hosted,True,False,pass,771.52,1,recommend_dishes,1,260,23,unavailable
+38,self_hosted,True,False,pass,748.03,1,recommend_dishes,1,261,21,unavailable
+39,self_hosted,True,False,pass,92.73,1,view_cart,0,unavailable,unavailable,unavailable
+40,self_hosted,True,False,pass,661.8,1,recommend_dishes,1,256,20,unavailable

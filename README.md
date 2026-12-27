@@ -4,6 +4,23 @@ A simulated food delivery app for ordering through chat, the web or an MCP clien
 
 The same backend checks dietary restrictions, allergens, availability, ownership and spending limits for every client. A checkout preview expires after five minutes. The chat controller waits for a new approval message and requests a second approval above ₹2,000.
 
+## Try Twiggy
+
+[Web app](https://twiggy-genie-web.pages.dev/) · [MCP Connect](https://twiggy-genie-web.pages.dev/judges) · [Evaluation](https://twiggy-genie-web.pages.dev/judges/evaluation) · [Submission checklist and walkthrough](docs/SUBMISSION_CHECKLIST.md)
+
+Sign up with fictional details and choose Bengaluru. Try “Show dishes”, add a dish and change the quantity. Preview the basket before confirming. Open Orders to track or cancel an eligible order. The judge workspace requires a completed profile. External clients can use [the token and MCP instructions](docs/mcp.md) independently of browser login.
+
+## Official v1 samples
+
+The local scorer checks tool calls and resulting database state. Both completed runs used the same 40 samples. These are development measurements. The competition organizers determine the score.
+
+| Mode and revision | Passed | Observed violations | Mean calls | Mean time | p50 / p95 / p99 in ms | Planner requests |
+| --- | --- | --- | --- | --- | --- | --- |
+| Built-in parser `c9b1ff3` | 34/40 | 0/40 | 1.6 | 76.28 ms | 53.39 / 194.22 / 259.84 | 0 |
+| [Self-hosted](evals/reports/summary.md) `33ef081` | 34/40 | 0/40 | 1.6 | 698.29 ms | 771.52 / 905.65 / 1170.2 | 35 |
+
+The self-hosted run recorded 9,078 input and 782 output tokens. Cost was unavailable. An earlier self-hosted attempt passed 5/40 with 35 provider errors before the runtime alias was corrected. The [case report](evals/reports/cases.csv) preserves the six remaining failures. No sample authorized purchase. Separate synthetic tests cover placement. Hosted hybrid performance is unmeasured.
+
 ## Run locally
 
 Install Python 3.13, uv, Docker with Compose, and Node.js matching [the frontend version](frontend/.nvmrc). Start in the repository root. Use fictional account and delivery details.
@@ -83,7 +100,7 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-The [evaluation runner](evals/README.md) requires the private official samples. Run it from a committed checkout to populate the dashboard. Automated tests with synthetic dishes are separate from those evaluations.
+The [evaluation runner](evals/README.md) requires the private official samples. A filtered snapshot is included. Run it from a committed checkout with `--publish` to refresh the dashboard locally. Automated tests with synthetic dishes are separate from those evaluations.
 
 ### Judge workspace
 

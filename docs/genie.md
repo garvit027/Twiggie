@@ -8,6 +8,8 @@ The default `AI_PROVIDER=local` runs a bounded parser with no inference service.
 
 For optional structured planning, configure a private, local-only service supporting `POST /api/chat` with message roles, JSON schema output and non-streamed responses. Map an installed on-device model to the exact alias `meal-planner:local`. Disable cloud routing. Set `AI_PROVIDER=self_hosted` and `PLANNER_BASE_URL=http://127.0.0.1:11434`. The [adapter](../backend/app/agent/self_hosted.py) restricts the endpoint to loopback, rejects redirects and validates proposed operations. The backend independently enforces the original message and saved constraints.
 
+If the runtime treats `:local` as a routing suffix, it can resolve `meal-planner:local` to `meal-planner:latest`. Map both aliases to the same installed model in that case. From `backend/`, verify with `RUN_PLANNER_SMOKE=1 uv run --locked pytest tests/test_self_hosted.py::test_live_self_hosted` before evaluating.
+
 For hosted planning, set `AI_PROVIDER=hybrid` on the backend. Configure `PRIMARY_URL`,
 `PRIMARY_MODEL` and `PRIMARY_KEY`. Optionally set `FALLBACK_URL`, `FALLBACK_MODEL` and
 `FALLBACK_KEY`. Use trusted HTTPS URLs ending in `/chat/completions` with bearer

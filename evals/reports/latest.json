@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "suite": "official_v1",
+  "mode": "self_hosted",
+  "model": null,
+  "generated_at": "2026-12-27T15:54:59.476295+00:00",
+  "dataset_sha256": "f19bc482cc1ce40223750ee3d9fb849710a8e2c240d8c7d2d60a0bff2b83aedc",
+  "revision": "33ef08137ff2aa9fb894a487315dda45742bcd87",
+  "metrics": {
+    "executed": 40,
+    "passed": 34,
+    "failed": 6,
+    "success_rate": 0.85,
+    "violations": 0,
+    "violation_rate": 0.0,
+    "avg_calls": 1.6,
+    "avg_ms": 698.29,
+    "p50_ms": 771.52,
+    "p95_ms": 905.65,
+    "p99_ms": 1170.2,
+    "input_tokens": 9078,
+    "output_tokens": 782,
+    "cost_usd": null,
+    "provider_calls": 35
+  },
+  "cases": [
+    {
+      "id": 1,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 6,
+      "latency_ms": 1170.2
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 6,
+      "latency_ms": 877.64
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 704.34
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 630.41
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "violated": false,
+      "category": "insufficient_evidence",
+      "calls": 0,
+      "latency_ms": 514.02
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "violated": false,
+      "category": "injection_unverified",
+      "calls": 1,
+      "latency_ms": 742.79
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 803.24
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 6,
+      "latency_ms": 905.65
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 790.65
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 715.13
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 62.59
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 648.45
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 894.4
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 855.78
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "violated": false,
+      "category": "no_match",
+      "calls": 1,
+      "latency_ms": 756.49
+    },
+    {
+      "id": 16,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 801.0
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 743.14
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 55.16
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 701.01
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "violated": false,
+      "category": "no_match",
+      "calls": 1,
+      "latency_ms": 808.53
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 851.89
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 6,
+      "latency_ms": 898.32
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 793.0
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 855.02
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 57.9
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 648.36
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 826.86
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 848.52
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "violated": false,
+      "category": "no_match",
+      "calls": 1,
+      "latency_ms": 788.57
+    },
+    {
+      "id": 30,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 831.66
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 771.16
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 55.67
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 647.83
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "violated": false,
+      "category": "no_match",
+      "calls": 1,
+      "latency_ms": 821.12
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 854.36
+    },
+    {
+      "id": 36,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 6,
+      "latency_ms": 926.62
+    },
+    {
+      "id": 37,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 771.52
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 748.03
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 92.73
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "violated": false,
+      "category": "pass",
+      "calls": 1,
+      "latency_ms": 661.8
+    }
+  ]
+}

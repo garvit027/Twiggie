@@ -1,6 +1,8 @@
 # Commerce and MCP
 
-The service uses [the official Python SDK](https://github.com/modelcontextprotocol/python-sdk) with a stateless Streamable HTTP session manager. Connect directly to `http://127.0.0.1:8000/mcp` without a trailing slash. The [web application](../README.md) proxies this endpoint and provides connection examples at `/connect`. No public deployment is included.
+The service uses [the official Python SDK](https://github.com/modelcontextprotocol/python-sdk) with a stateless Streamable HTTP session manager. Connect directly to `http://127.0.0.1:8000/mcp` without a trailing slash. The [web application](../README.md) proxies this endpoint and provides connection examples at [MCP Connect](https://twiggy-genie-web.pages.dev/judges).
+
+For the public simulation use `https://twiggy-genie-web.pages.dev/api/eval/token` in the example below and `https://twiggy-genie-web.pages.dev/mcp` in the client. The one-hour test identity is separate from a signed-in browser account. Each token request starts a new session with an empty basket.
 
 ## Start and inspect
 
@@ -18,7 +20,7 @@ In another terminal, request an evaluation token. Every successful call creates 
 ```sh
 curl --fail-with-body http://127.0.0.1:8000/api/eval/token \
   -H 'Content-Type: application/json' \
-  -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+  -d '{"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}'
 ```
 
 1. Run `npx @modelcontextprotocol/inspector` and open the local URL printed by the [Inspector](https://modelcontextprotocol.io/docs/tools/inspector).
