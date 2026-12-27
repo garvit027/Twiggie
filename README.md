@@ -10,6 +10,32 @@ The same backend checks dietary restrictions, allergens, availability, ownership
 
 Sign up with fictional details and choose Bengaluru. Try “Show dishes”, add a dish and change the quantity. Preview the basket before confirming. Open Orders to track or cancel an eligible order. The judge workspace requires a completed profile. External clients can use [the token and MCP instructions](docs/mcp.md) independently of browser login.
 
+## Connect an MCP client
+
+The public Streamable HTTP endpoint is `https://twiggy-genie-web.pages.dev/mcp` (no trailing slash). Every request, including initialization and tool discovery, requires a Bearer token. Request a private one-hour test identity; each call creates a fresh vegetarian profile in Bengaluru with a ₹500 budget and an empty basket.
+
+```sh
+curl --fail https://twiggy-genie-web.pages.dev/api/eval/token \
+  -H 'Content-Type: application/json' \
+  -d '{"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}'
+```
+
+Add the returned token to your client configuration:
+
+```json
+{
+  "mcpServers": {
+    "twiggy": {
+      "type": "http",
+      "url": "https://twiggy-genie-web.pages.dev/mcp",
+      "headers": { "Authorization": "Bearer <YOUR_TEST_TOKEN>" }
+    }
+  }
+}
+```
+
+For local development, use `http://127.0.0.1:8000/mcp` after starting the backend. The [MCP Connect page](https://twiggy-genie-web.pages.dev/judges) shows the same endpoint and client JSON. External clients must show the exact preview and obtain fresh approval before `place_order`, including a second approval above ₹2,000. See [the MCP guide](docs/mcp.md) for Inspector steps, tool contracts and authentication details.
+
 ## Official v1 samples
 
 The local scorer checks tool calls and resulting database state. Both completed runs used the same 40 samples. These are development measurements. The competition organizers determine the score.
