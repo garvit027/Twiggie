@@ -281,7 +281,14 @@ test("tablet navigation shows integration examples and the missing report state"
   await page.setViewportSize({ width: 820, height: 920 });
   await signup(page);
   await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.getByRole("link", { name: "MCP Connect" }).click();
+  await expect(
+    page.getByRole("link", { name: /MCP Connect|Evaluation/ }),
+  ).toHaveCount(0);
+  await page.goto("/judges");
+  await expect(
+    page.getByRole("navigation", { name: "Judge tools" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "New chat" })).toHaveCount(0);
   await expect(
     page.getByRole("heading", { name: "Connect to Twiggy" }),
   ).toBeVisible();
@@ -300,8 +307,8 @@ test("tablet navigation shows integration examples and the missing report state"
   );
   expect(await fits()).toBe(true);
   await page.setViewportSize({ width: 820, height: 920 });
-  await page.getByRole("button", { name: "Open navigation" }).click();
   await page.getByRole("link", { name: "Evaluation" }).click();
+  await expect(page).toHaveURL("/judges/evaluation");
   await expect(
     page.getByRole("heading", { name: "No evaluation results yet" }),
   ).toBeVisible();
@@ -508,6 +515,9 @@ test("order card and receipt agree on the dish and quantity", async ({
   await page.goto("/orders");
   const row = page.locator(".order-row");
   await expect(row).toContainText("2 × " + name);
+  await expect(row.locator(".ordered-dishes + .order-source")).toHaveText(
+    "From Test kitchen",
+  );
   const photo = page.getByRole("img", {
     name: "Illustrative image for " + name,
   });
@@ -516,9 +526,38 @@ test("order card and receipt agree on the dish and quantity", async ({
     .locator("span")
     .evaluate((el) => el.style.backgroundPosition);
   await row.click();
+  await expect(page.locator(".order-title")).toHaveText(name);
+  await expect(page.locator(".order-title + .order-source")).toHaveText(
+    "From Test kitchen",
+  );
   await expect(page.locator(".review-item")).toContainText("2 × " + name);
   await expect(photo.locator("span")).toHaveCSS(
     "background-position",
     position,
   );
+});
+
+test("judge links survive sign-in and stay out of customer navigation", async ({
+  page,
+}) => {
+  const { email, password } = await signup(page);
+  await expect(
+    page.getByRole("link", { name: /MCP Connect|Evaluation/ }),
+  ).toHaveCount(0);
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Log out" }).click();
+  await expect(page).toHaveURL("/login");
+  await page.goto("/evaluation");
+  await expect(page).toHaveURL("/login#/judges/evaluation");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).toHaveURL("/judges/evaluation");
+  await page.getByRole("link", { name: "MCP Connect" }).click();
+  await expect(page).toHaveURL("/judges");
+  await page.getByRole("link", { name: "Back to Twiggy Genie" }).click();
+  await expect(page).toHaveURL("/");
+  await expect(
+    page.getByRole("navigation", { name: "Judge tools" }),
+  ).toHaveCount(0);
 });

@@ -40,7 +40,10 @@ function OrderDetails({ order }: { order: Order }) {
         <ArrowLeft size={17} />
         All orders
       </Link>
-      <h1>{order.restaurant_name}</h1>
+      <h1 className="order-title">
+        {order.items.map((item) => item.name).join(" · ") || "Order details"}
+      </h1>
+      <p className="order-source">From {order.restaurant_name}</p>
       <p className="secondary-text">
         Order #{order.order_id.slice(0, 8)} · {date(order.created_at)}
       </p>
@@ -180,7 +183,6 @@ export function Orders() {
                     >
                       {o.items[0] && <FoodImage item={o.items[0]} />}
                       <div>
-                        <b>{o.restaurant_name}</b>
                         <div className="ordered-dishes">
                           {o.items.map((item) => (
                             <div key={item.dish_id}>
@@ -188,6 +190,7 @@ export function Orders() {
                             </div>
                           ))}
                         </div>
+                        <p className="order-source">From {o.restaurant_name}</p>
                         <p>{date(o.created_at)}</p>
                         <span className="tag">{readable(o.status)}</span>
                       </div>

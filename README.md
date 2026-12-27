@@ -84,3 +84,10 @@ npm run test:e2e
 ```
 
 The [evaluation runner](evals/README.md) requires the private official samples. Run it from a committed checkout to populate the dashboard. Automated tests with synthetic dishes are separate from those evaluations.
+
+### Judge workspace
+
+Open `/judges` for MCP Connect or `/judges/evaluation` for the latest published report.
+The workspace has its own navigation and uses the existing account sign-in.
+The links are omitted from the ordering interface. Any signed-in user with a
+completed profile can follow them, so publish only sanitized reports.

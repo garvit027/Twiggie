@@ -72,8 +72,6 @@ const routes = [
   ["/explore", "Explore", Compass],
   ["/orders", "Orders", ShoppingBag],
   ["/groups", "Group orders", Users],
-  ["/connect", "MCP Connect", Share2],
-  ["/evaluation", "Evaluation", ChartNoAxesCombined],
 ] as const;
 function Navigation({ user }: { user: User }) {
   const chat = useGenie(),
@@ -248,8 +246,6 @@ function Shell({ user }: { user: User }) {
               <Route path="/restaurant/:id" element={<Restaurant />} />
               <Route path="/orders/:id?" element={<Orders />} />
               <Route path="/groups/:id?" element={<Groups />} />
-              <Route path="/connect" element={<Connect />} />
-              <Route path="/evaluation" element={<Evaluation />} />
               <Route path="/profile" element={<Preferences user={user} />} />
               <Route path="*" element={<Navigate replace to="/" />} />
             </Routes>
@@ -292,6 +288,42 @@ function Shell({ user }: { user: User }) {
     </Genie.Provider>
   );
 }
+function Judges({ report }: { report: boolean }) {
+  useEffect(() => {
+    document.title =
+      (report ? "Evaluation" : "MCP Connect") + " · Twiggy Genie";
+    window.scrollTo(0, 0);
+  }, [report]);
+  return (
+    <div className="judges">
+      <header className="judge-header">
+        <div className="judge-bar">
+          <Link to="/" aria-label="Back to Twiggy Genie">
+            <Logo />
+          </Link>
+          <span className="judge-label">Judge workspace</span>
+          <nav aria-label="Judge tools">
+            <NavLink to="/judges" end>
+              <Share2 size={17} />
+              MCP Connect
+            </NavLink>
+            <NavLink to="/judges/evaluation">
+              <ChartNoAxesCombined size={17} />
+              Evaluation
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <Suspense fallback={<Loading />}>
+          {report ? <Evaluation /> : <Connect />}
+        </Suspense>
+      </main>
+      <Notice />
+    </div>
+  );
+}
+
 export function Product() {
   const { pathname, hash } = useLocation();
   // Preserve the one-use fragment through sign-in without sending it to the web server.
@@ -326,6 +358,14 @@ export function Product() {
   }, [client]);
   if (me.isPending) return <Loading />;
   if (me.error) return <Failure error={me.error} retry={me.refetch} />;
+  const path = pathname.replace(/\/+$/, "");
+  if (path === "/connect") return <Navigate replace to="/judges" />;
+  if (path === "/evaluation")
+    return <Navigate replace to="/judges/evaluation" />;
+  const judging = path === "/judges" || path === "/judges/evaluation";
+  const judgeReturn =
+    hash === "#/judges" || hash === "#/judges/evaluation" ? hash : "";
+  const destination = invitation || (judging ? "#" + path : judgeReturn);
   if (!me.data)
     return (
       <Routes>
@@ -333,7 +373,7 @@ export function Product() {
         <Route path="/signup" element={<Access key="signup" signup />} />
         <Route
           path="*"
-          element={<Navigate replace to={"/login" + invitation} />}
+          element={<Navigate replace to={"/login" + destination} />}
         />
       </Routes>
     );
@@ -346,12 +386,15 @@ export function Product() {
         />
         <Route
           path="*"
-          element={<Navigate replace to={"/onboarding" + invitation} />}
+          element={<Navigate replace to={"/onboarding" + destination} />}
         />
       </Routes>
     );
   if (invitation && pathname !== "/groups")
     return <Navigate replace to={"/groups" + invitation} />;
+  if (judging) return <Judges report={path === "/judges/evaluation"} />;
+  if (judgeReturn && ["/login", "/signup", "/onboarding"].includes(path))
+    return <Navigate replace to={judgeReturn.slice(1)} />;
   return <Shell user={me.data} />;
 }
 export const Health = lazy(() =>

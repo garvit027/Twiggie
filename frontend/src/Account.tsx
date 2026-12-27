@@ -178,11 +178,11 @@ export function Preferences({
         predicate: (q) =>
           ["catalogue", "cart", "picks"].includes(String(q.queryKey[0])),
       });
-      if (onboard)
+      if (onboard && hash !== "#/judges" && hash !== "#/judges/evaluation")
         navigate(hash.startsWith("#join=") ? "/groups" + hash : "/", {
           replace: true,
         });
-      else {
+      else if (!onboard) {
         window.dispatchEvent(new Event("profile-saved"));
         notify("Preferences saved");
       }

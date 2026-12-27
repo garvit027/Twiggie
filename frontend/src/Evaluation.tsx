@@ -260,7 +260,7 @@ export function Evaluation() {
             <ChartNoAxesCombined size={32} aria-hidden="true" />
           </div>
           <h2>No evaluation results yet</h2>
-          <p>Run the evaluation, then refresh to see the latest results.</p>
+          <p>No verified report has been published for this deployment.</p>
         </div>
       )}
     </section>
