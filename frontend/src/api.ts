@@ -88,7 +88,10 @@ type UI = {
 };
 export const useUI = create<UI>(() => ({ panel: null, notice: null }));
 export function panel(panel: UI["panel"]) {
-  useUI.setState({ panel });
+  useUI.setState((state) => ({
+    panel,
+    notice: panel && !state.notice?.error ? null : state.notice,
+  }));
 }
 export function notify(text: string, error = false) {
   useUI.setState({ notice: { text, error } });

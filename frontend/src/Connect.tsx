@@ -182,4 +182,3 @@ export function Connect() {
     </section>
   );
 }
-export { Evaluation } from "./Evaluation";

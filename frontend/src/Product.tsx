@@ -52,7 +52,7 @@ const Connect = lazy(() =>
   import("./Connect").then((m) => ({ default: m.Connect })),
 );
 const Evaluation = lazy(() =>
-  import("./Connect").then((m) => ({ default: m.Evaluation })),
+  import("./Evaluation").then((m) => ({ default: m.Evaluation })),
 );
 
 import { Failure, Loading, Logo, Modal, Notice } from "./ui";

@@ -1437,6 +1437,10 @@
   top: 9px;
   bottom: auto;
 }
+.cart-drawer .notice {
+  top: 10px;
+  bottom: auto;
+}
 .notice.bad {
   background: #942e17;
 }
