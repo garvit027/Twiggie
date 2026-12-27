@@ -10,17 +10,25 @@ The same backend checks dietary restrictions, allergens, availability, ownership
 
 Sign up with fictional details and choose Bengaluru. Try “Show dishes”, add a dish and change the quantity. Preview the basket before confirming. Open Orders to track or cancel an eligible order. The judge workspace requires a completed profile. External clients can use [the token and MCP instructions](docs/mcp.md) independently of browser login.
 
-## Connect an MCP client
+## MCP server for judge verification
 
-The public Streamable HTTP endpoint is `https://twiggy-genie-web.pages.dev/mcp` (no trailing slash). Every request, including initialization and tool discovery, requires a Bearer token. Request a private one-hour test identity; each call creates a fresh vegetarian profile in Bengaluru with a ₹500 budget and an empty basket.
+Twiggy Genie exposes an authenticated Streamable HTTP MCP server for evaluation. All orders are simulated; no payments or deliveries occur. The official Python MCP client has been tested locally against the same server, and anonymous requests (including initialization and tool discovery) return HTTP 401.
+
+**Server endpoint:** `https://twiggy-genie-web.pages.dev/mcp` · Streamable HTTP · Bearer token · no trailing slash.
+
+### 1. Evaluation identity
+
+`POST https://twiggy-genie-web.pages.dev/api/eval/token` provisions a fresh evaluation user on every request, independent of browser accounts, with an empty cart and a one-hour bearer token. Accepted diet values are `veg`, `jain`, `eggetarian` and `nonveg`.
 
 ```sh
-curl --fail https://twiggy-genie-web.pages.dev/api/eval/token \
+curl --fail 'https://twiggy-genie-web.pages.dev/api/eval/token' \
   -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":[],"city":"Bengaluru","budget":500}'
 ```
 
-Add the returned token to your client configuration:
+### 2. Client configuration
+
+Illustrative configuration for HTTP-capable MCP clients; syntax varies by client. Tokens belong in the client’s secret manager and must not appear in shared transcripts or logs.
 
 ```json
 {
@@ -34,7 +42,31 @@ Add the returned token to your client configuration:
 }
 ```
 
-For local development, use `http://127.0.0.1:8000/mcp` after starting the backend. The [MCP Connect page](https://twiggy-genie-web.pages.dev/judges) shows the same endpoint and client JSON. External clients must show the exact preview and obtain fresh approval before `place_order`, including a second approval above ₹2,000. See [the MCP guide](docs/mcp.md) for Inspector steps, tool contracts and authentication details.
+Local verification against a running backend uses `http://127.0.0.1:8000/mcp`. The [MCP Connect workspace](https://twiggy-genie-web.pages.dev/judges) displays the same endpoint and client JSON.
+
+### 3. Available tools
+
+| Required (8) | Purpose |
+| --- | --- |
+| `search_restaurants` | Find open restaurants by city, name or cuisine |
+| `get_menu` | List eligible dishes with prices in paise, diet flags and allergens |
+| `add_to_cart` | Add units to a constrained basket |
+| `view_cart` | Revalidate the basket and exact total |
+| `preview_order` | Issue a five-minute checkout preview bound to the cart |
+| `place_order` | Redeem a valid confirmation to place a simulated order |
+| `track_order` | Inspect an owned order’s delivery status |
+| `cancel_order` | Cancel an eligible placed order |
+
+| Additional (4) | Purpose |
+| --- | --- |
+| `recommend_dishes` | Catalogue or time-aware personal suggestions |
+| `prepare_usual` | Rebuild a basket from delivered personal receipts |
+| `update_cart_item` | Set absolute quantity or swap a dish |
+| `remove_cart_item` | Remove a line and invalidate pending previews |
+
+### 4. Approval boundary
+
+A preview binds a single-use capability to the authenticated user, cart version, exact items and total. External clients are responsible for presenting that exact preview and obtaining explicit approval before `place_order`, plus a distinct second approval above ₹2,000 (the first attempt returns `HIGH_VALUE` with a replacement `confirmation_id`). A confirmation ID alone does not prove human consent; the [Genie chat controller](docs/genie.md) enforces approvals independently of the selected planner. Full schemas, Inspector steps and authentication details are in [the MCP guide](docs/mcp.md).
 
 ## Official v1 samples
 
